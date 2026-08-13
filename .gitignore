@@ -1,0 +1,10 @@
+.build/
+.build-app/
+.swiftpm/
+DerivedData/
+*.xcuserstate
+.DS_Store
+
+# Generated icon sources and superseded design drafts
+Resources/AppIcon.iconset/
+Resources/RelayBar-AppIcon*.png
