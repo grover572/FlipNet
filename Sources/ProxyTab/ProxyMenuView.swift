@@ -4,18 +4,25 @@ import SwiftUI
 struct ProxyMenuView: View {
     @EnvironmentObject private var model: AppModel
 
-    private let profileRowHeight: CGFloat = 54
+    static let panelWidth: CGFloat = 336
+    private static let profileRowHeight: CGFloat = 54
+
+    static func panelHeight(profileCount: Int, isEditing: Bool) -> CGFloat {
+        guard !isEditing else { return 410 }
+        let visibleCount = max(1, min(profileCount, 3))
+        return 220 + CGFloat(visibleCount) * profileRowHeight
+    }
 
     private var visibleProfileCount: Int {
         max(1, min(model.profiles.count, 3))
     }
 
     private var profileListHeight: CGFloat {
-        CGFloat(visibleProfileCount) * profileRowHeight
+        CGFloat(visibleProfileCount) * Self.profileRowHeight
     }
 
     private var panelHeight: CGFloat {
-        model.editorProfile == nil ? 220 + profileListHeight : 410
+        Self.panelHeight(profileCount: model.profiles.count, isEditing: model.editorProfile != nil)
     }
 
     var body: some View {
@@ -27,8 +34,7 @@ struct ProxyMenuView: View {
                 mainView
             }
         }
-        .frame(width: 336, height: panelHeight, alignment: .top)
-        .animation(.easeInOut(duration: 0.20), value: panelHeight)
+        .frame(width: Self.panelWidth, height: panelHeight, alignment: .top)
         .background {
             ZStack {
                 Rectangle().fill(.ultraThinMaterial)
